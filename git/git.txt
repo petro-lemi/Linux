@@ -15,4 +15,6 @@ git rebase - nie wolno robic na galedzi jezeli na tej galedzi jeszcze ktos pracu
 git cherry-pick  - kiedy chcemy wziac tylko jedny commitgit branch -avv -  sprawdzic lokalne i zdalne galedzi
 git push origin :Proceses - usunac zdalna galedz Proceses
 git branch -d Proceses - usunac lokalna galedz Proceses
-git rm -r folder/ - usunac folder i jeko pliki na dusku oreaz indeksu git
+git rm -r folder/ - usunac folder i jeko pliki na dusku oreaz indeksu gitgit commit -m "Initial commit"
+Tworzy lokalnie repozytorium git z galedzia main
+rm -rf .git usuwa galedzi i rypozytorium git
