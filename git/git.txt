@@ -1,0 +1,18 @@
+git init -  tworzy nowe, puste repozytorium w biezancym folderze
+Fokladnie kroki:
+Tworzy ukryty katalog .git wewnatrz folderu projektu
+Zapisuje tam  metadane i strukture Gita (kongigyracje, objekty, historje zmian oraz wskaznik HEAD
+git add . - dodaje wszystkie pliki do idexu
+git commit m "nazwa" - robi commit ( na lokalnym zachowujac pliki i historje zmian autora date )  kazdy komit ma hash to funkcja ktora zrobiona za pomoca algorytmu kryptograficznego SHA-1  zeby sledzic czy to nie kopja i tak dalej
+git remote add origin hrrps -zeby polaczyc sie ze zdalnym rypozytorium
+git push -u origin main - wysyla do githuba itp.  gdzie main to galadz na lokalnym
+git branch -a - zeby sprawdzic istniajace galedzi
+git checkout dev -  zeby przszelaczac sie pomiedzy galedziami
+git pull origin dev  - pobrac sobie ze zdalnego rypozytorium i synchronizowac sie (git fetch i git rebase)
+git merge - lacze galedzie stwarzajac nowy merge commit
+git rebese - przenosi wszystkie komity na swiezy commit i wyglada tak jakbysmy pracowali tylko na jednej galedzi
+git rebase - nie wolno robic na galedzi jezeli na tej galedzi jeszcze ktos pracuje oprocz nas
+git cherry-pick  - kiedy chcemy wziac tylko jedny commitgit branch -avv -  sprawdzic lokalne i zdalne galedzi
+git push origin :Proceses - usunac zdalna galedz Proceses
+git branch -d Proceses - usunac lokalna galedz Proceses
+git rm -r folder/ - usunac folder i jeko pliki na dusku oreaz indeksu git
