@@ -21,3 +21,4 @@ rm -rf .git usuwa galedzi i rypozytorium git
 git remote add origin git@github.com:petro-lemi/Linux.git  - polaczyc sie z git
 git remote -v   - sprawdzyc czy powiodlo sie polaczenie
 git log --oneline --graph --all --decorate   - sprawdzic drzewo commitow
+uzywamy flage -u przypush zeby ustawic upstream czyli nasladowanie (powiazanie miedzy lokalna i zdalna galedzia)
