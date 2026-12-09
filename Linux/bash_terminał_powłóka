@@ -1,0 +1,68 @@
+Terminał - to okno które wyświetla tekst i przyjmuje naciśnięcia klawiszy na klawiaturze.
+tty - sprawdzić przez który terminal pracujemy
+Shell(powłóka) - to powłóka która działa w środku terminala ono bierze np. linie kodu parsuje(inteterpretuje - dzili na komędy i argumenry) , a następnie urachamia odpowiedni program.-sh bash zsh.
+Tekst przed kursorem pokazuje nam alex@server01:/var/log$ - użytkownika , system operacyjny, obecny folder i znak  na koncu to prawo do wykonywania: $ - prosty uzytkownik, # - oznacza root mozna wszystko robic .
+
+1. Różnica basg i sh :
+	- SH  to zwykła powłoka opisana w standartach POSIX 
+	- Bash - to same umie co sh ale ma jeszcze listy, petle historje kommand i tak dalej 
+
+2. Każda komenda to jest odzielny plik który znajdyje się w plikach na dysku.  Naprzykład kiedy właczamy curl - bash idzie po folderach z zmieną PATH z lewa na prawo ( PATH= /usr/local/bin:/usr/bin:/bin
+
+3. Komendy    
+	pwd - gdzie znajduję się 
+	ls -la pokazuje co leży w obecnym folderze , łącznie z plikami które niewidoczne ( zaczynają sie na ".") i prawa dostępu na każdy plik      
+	df -h - zobaczyc miejsca czy jest w panieci 
+	df -sh * - ile  zajmuje pamięci kazdy plik w folderze którym znahjdujemy się
+	cat - czytac plik
+	less filr - zobaczyc po stronach duzy fike
+	tail -f - koncowka plika
+	cp -copi
+	mv - move
+	mkdir -p - create directory
+	rm - usuwa 
+	man  - documentation lub ls --helo
+	cntr +r - historuja komend
+
+4. Wątki i Pipe
+stsin ->0
+stdout ->1
+stderr ->2
+
+2> - przekierowujemy tylko błedy
+2>&1 - przekierowujemy błęðy gdzie idze zwykły output
+cat > /dev/null 2>&1 - kiedy error output nie jest potrzebny
+PIPE - (|) - bierze stdout jednrj comendy i daje następnej Przykład patrzymy w access.log że coś nie tak idzie duży rych sieciowy i sprawdzamy:  aw; "{print $1}' | sort | uniq -c | sort -rn | head - czyli bierzemy pierwszą kolumne z 
+dalej sortujemy tak żeby powtarzający się adressy były pokazane razem dalej wyświetlamy tylko unikalne adresy bez powtórzeń następnie sortujemy malejąci i head to -10 pierwszych 
+KAŻDY PIPE daje nam odpowiedz 0 - wszystko git nie 0 to błąd i to na każdym pipe , także jest tak jeżeli w pipe 1 komenda daję błąd a pozostałe działają normalnie to na końcu bedzie 0 czyli komenda poprawna.
+
+5. GREP i FIND
+
+journalctl -u nginx | grep -i error  - działa tak że sprawdzamy logi na serwerze a za pomocą grep szuka errory i daje nam
+
+find  - dzila tak ze szuka plik po nazwie , rozmiarze i date edycji PRZYKŁAD find /var/log -size +100M   - szuka pliki wiecej niż 100 M   , a dalej mozemy dopisac "-exec" i po tym mozemy zrobić jaką kolwiek komende np. gzip {} \;
+
+
+
+6. ZMIENNE i "" 
+Zmiennajest widoczna tylko w tej powłóce gdzie my to wykonaliśmy Chyba że napiszemy "export NAME=prod:
+'' - jezeli piszemy cos na stdout to wyda nam wszystkoco tam napisalismy nawet zmienną dosłownie $
+"" - wyda nam stdout ale zmienną z $ wyda nam poprawną nazwe bez dolara
+
+ Przykład         rm -rf "$STEAMROOT" /* - jeżeli nie będzie istniała zmienna STEAMROOT to usunie cały system ponieważ daliśmy "" i to nie daje nam błedu że nie istnieje tego a po prostu leci dalej .
+		  rm -rf '${STEAMROOT:?}' /* tutaj już mamy zabezpieczenie bo jak nie będzie stamroot to nam wyswietli się błąd : bash : STEAMROOT :parameter null or not set .
+
+7. Skrypt - to plik z komendami które wykonywanie idzie po kolei 
+	>SHEBAN to pierwsza linia skryptu #!/bin/bash - mówi jaki system będzie wykonywał ten plik 
+	Wykonywania kommend :
+	; - commendy będą wykonywały się po kolei nawet jeżeli poprzednia nie będzie dzialala  
+	&& - jest wykonana wtedy kiedy dwa albo wiecej poleceń są poprawne 
+ 	||  - ti jest albo jedna komenda ma być poprawna z dwóch 
+
+Na początku sktypta możemy wykorzystać komende set -e   one dziala tak że jeżeli jakaś komenda nie wyświetli nam ) czyli nie zakończy się OK to skrypt zostanie przerwanny
+set -u  - gdzy problem jest z zmieną 
+set -o pipefail - będzie przerwana gdzy jakikolwiek PIPE nie zadziała 
+gdzy mamy skript możemy go startować ale jeżeli dodamy np . bash -x to otrzymamy miejsce w którym skrypt się przerwał 
+
+8.CRON - 
+  	; - wtedy tylko jeżeli poprzednia skończyla się sukcessem 
