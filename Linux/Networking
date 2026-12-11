@@ -12,16 +12,6 @@ ISO/OSI - bardziej rozbudowany teoretycznie
 	 6-Prezentacji (kodowanie znaków , kompresja , szyfrowania, wygląd zapisu)
    	 7-Aplikacji (Bezpośredni dostęp do sieci HTTP, DNS..)
 
-
-
-
-
-
-
-
-
-
-
 Protokół - zestaw reguł według których komunikują się urządzenia
 TCP/IP
 1. Fizyczna warstwa(Dostępu do sieci) - impulsu , kable ,fali tut wszystko fizyczne (bity)
@@ -48,4 +38,44 @@ TCP -protokół warstwy transportowej kiedy potrzebujemy niezawodność (dane do
 	4. Tut wysyłamy dane TCP robi poprawną kolejnąść żeby dane wysyłąły się i na każdy pakiet wysyłą podtwierd 	  zenie ACK że dane dotarły jeżeli dane nie dotarły to wysyła 3 ACK z numerem ostatniego wysłanego pakietu.
 UDP - wysyła datagramy szybczej bo niema tam Handshak i ACK po każdym pakiecie czyli niema gwarancji że wszystko  dotarło.
 
-HTTP - protokół pytań i odwopedzi 
+HTTP - protokół pytań i odwopedzi słuzy do przesyłania hipertekstów i nie jest bezpieczny bo niema certyfikata TLS . Przeglądarka prosi o HTML kod a server odpowiada kodem.
+Np. HTTP 1.1 
+GET / HTTP/1.1
+Host: example.com
+
+Składa się z:
+
+Metod : GET 
+/ : ścieżka 
+Host: example.com - domena   - To wysyła przeglądarka
+
+
+HTTP /1.1 200 OK
+Content -TYPE : text/html
+<html> ...<html>           - Odpowiedz od serwera Ok-tatus , co wchodzi w
+
+Statusy(kody odpowiedzi):  1xx - informacja(100 Coutninue, 101 Switching Protocols)  2xx - 200 OK(strona poprawnie odebrana)  3xx - Przekierowanie (inny URL)  4xx - Błąd zapytania postronie klienta 403 - zakaz dostępu , 404 - nie znależione , 500 - węwnetrzny błąd serwera , 502 - bad gateway (błąd vramy) , 503 - niedostepa 
+
+Metody statusów :
+
+GET - otrzymać dane
+POST - wysłąć (stworzyć )
+PUT - zamienić inf.
+PATCH - zamienić część inf.
+DELETE - usunąć
+Klient robi staus (API) - serwer odpowiada.
+
+
+TLS/HTTP - 
+TLS - szyfruje inf. i chroni przed tym żeby inf nie zmienili i pomaga sprawdzić czy do tego serwera podłączylicmy
+
+TLS hanshake :
+Klient wysyła wersje TLS , algorytmy , i SNI - domena do której trzeba połączyć się ( domena jest potrzebna bo ma jesnym IP adressie może znajdować się wiele stron WWW)
+
+Serwer wysyła odpowiedz która ma certyfikat , imię strony , klucz publiczny , podpis urzędu certyfikacji(oznacza  że można ufać ) w tym czsie przeglądarka sprawdza certyfikat czyli date czy jest aktualny i nazwe WWW
+
+Dalej i klient i serwer otrzymują wspólny klucz za pomocą którego zaczyna się szyfrowanie wysyłanej inf. Ale jest widoczne I{, czas , rozmary pakietu i SNI - nazwe strony.
+
+
+DNS - zmienia IP na adress czytelny (domene) 
+
