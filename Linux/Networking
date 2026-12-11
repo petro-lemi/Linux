@@ -1,0 +1,51 @@
+Sieć - grupa połączonych ze sobą komputerów i intcg urządzeń
+LAN - lakalna
+WAN - Rozłegła 
+MAN -miejska
+VLAN - virtualna lokalna
+ISO/OSI - bardziej rozbudowany teoretycznie  
+	 1-Fizyczna
+	 2-Łacza danych (switch , Wi-Fi)
+	 3-Sieciowa (IP , Routery)
+	 4-Transportowa UDP/TCP
+	 5-Sesji (Synchronizacja , komunikacja między aplikacjami)
+	 6-Prezentacji (kodowanie znaków , kompresja , szyfrowania, wygląd zapisu)
+   	 7-Aplikacji (Bezpośredni dostęp do sieci HTTP, DNS..)
+
+
+
+
+
+
+
+
+
+
+
+Protokół - zestaw reguł według których komunikują się urządzenia
+TCP/IP
+1. Fizyczna warstwa(Dostępu do sieci) - impulsu , kable ,fali tut wszystko fizyczne (bity)
+2. Sieciowa(Internetu) - Trasowanie pakietów , tutaj mamy już IP , ICMP, protokoły routingu (OSPF)
+	- MAC -adress 48 bitowy identyfikator (6 par znaków) przypisany do karty sieciowej urządzenia, pozwala	       	  urządzeniom rozpoznawać się w LAN. MAC adress nie zmienia się przy przejściu do innej sieci działa jako 	    identyfikator . Np(8g:8g:g9:g9:g9:j9). W tej warstwie działają switczy . Switch ma swoją ARP tablice gdzie	      zapamiętuje za jakim portem znajduję się każdy MAC address.MAC addresy działają tylko wewnatrz sieci LAN.
+3. Warstwa transportowa - tut mamy już IP adressy które już możemy zmieniać. Głównym celem IP jest przenoszenie 	jednego pakieta z śieci do innej). Są 2 rodzaje IPv4 i IPv6 w IPv4 adress zajmuje 32 bity czyli maksymalna   	  ilość to 2^34. IPv6 jest 2 ^128 pojawił się bo adresacji z IPv4 już nie wystarczało . Na tym etapie wysyłamy	    pakiety . W każdy pakiecie jest  w tej ramce dane na 512 oktetów i 8 na UDP czy TCP czyli 520 . W Datagramie      warstwy siecowej już 540 oktetów bo jest dodane jeszcze IP na 20 oktetów . W ramce Łącza danych(Fizycznej) 	pakiet(segment ) jest 560 ponieważ tam mamy address nadawczy 6 oktetów i adress odbiorczy 6 oktetów ,typ 1B  	  i CRC(krótka suma kontrolna w celu wykrycia przepadkowych błędów). A na pierwszym etapie idzie jeszcze cisza 	    na 12 oktetów i Preambula na 7 (ciąg bitów) żeby poinformować odbiornik o nadchodzącej paczce i przedmowa na      1 bit. Również dane które wysyłamy mają mieć od 4 do 512 oktetów.W tym Nagłowek IP 20 i nagłówek TCP.W tej 	warstwie działa router z IP żeby wysyłąć na lokalną siec.
+4. Warstwa Aplikacji - jak aplikacje wymieniają dane (http , www, Dns).
+
+
+
+Switch działą w sieci lokalnej a router w rozłegłej. Router ma tablice routingu . On działa tak że otrzumuje adre gdzie trzeba wysłać sprawdza tablice i wysyła pakiet dalej. Komputer wie gdzie wysyłac czy na switch czy na routerbo sprawdza czy jest w sieci lokalnej ten IP adress gdzie trzeba wysłac jak nie ma to wysyła go na router.
+
+Co zmienia się na trasie IP czy MAC ? Jezeli po drodze nie ma NAT to adresy nadawcy odbiorcy się nie zmieniają, a pakiety na każdym etapie robiją się nowe z nowymi MAC addresamy do następnego urządzenia.Czyli IP mówi nam komu wysyłać w punkcie końcowym , a MAC komu wysłać pakiet na następnym etapie.
+Ale najczęsciej kożystamy się z NAT który zmienia IP adress komputera na IP address routera w sieci rozłęgłej.(TU DOPISAĆ) 
+
+Pakiet trafił do serwera , ale na tym serwerze działa Nginx , sql ,ssh. Tut wykorzustujemy porty żeby zrozumieć do jakiego serwisu dany pakiet musi trafić . Port to liczba od 0 do 65645 która pomaga rozróżnić połączenia sieciowe na jednym urządzeniu. Np. HTTP - 80 , SSH - 20 , HTTPS - 443, Postgres 5432 - ale to wszystko można zmienić. Przeglądarki mają swoje porty dlatego wtedy bedzie tak najpierw port przeglądarki ---> port serwisu i odwrotnie.
+
+TCP/UDP
+
+TCP -protokół warstwy transportowej kiedy potrzebujemy niezawodność (dane dotarły do cełu) > TCP działa nawiązuje połączenia za pomocą trzech handshake: 
+	1. Klient wysyłą pakiet z flagą SYN (synchronization) co oznacza że chcę nawiązać połączenie z serwerem
+	2. Serwer --> SYN-ACK - oznacza że przyjął nawiązanie i podtwierdza go 
+	3. Klient wysyła ACK - żeby potwierdzić nawiązanne połączenie 
+	4. Tut wysyłamy dane TCP robi poprawną kolejnąść żeby dane wysyłąły się i na każdy pakiet wysyłą podtwierd 	  zenie ACK że dane dotarły jeżeli dane nie dotarły to wysyła 3 ACK z numerem ostatniego wysłanego pakietu.
+UDP - wysyła datagramy szybczej bo niema tam Handshak i ACK po każdym pakiecie czyli niema gwarancji że wszystko  dotarło.
+
+HTTP - protokół pytań i odwopedzi 
