@@ -24,4 +24,5 @@ git log --oneline --graph --all --decorate   - sprawdzic drzewo commitow
 uzywamy flage -u przypush zeby ustawic upstream czyli nasladowanie (powiazanie miedzy lokalna i zdalna galedzia
 git rm --cached - usunac plik z indexu zachowując go lokalnie
 git filter-repo - przepisać historję rypozytorium.
-
+git restore --staged <> - wycofanie z add
+git commit --amend - modyfikuje ostatni commit (zastępuje ostatni commit nową wersja)

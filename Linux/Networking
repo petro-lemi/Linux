@@ -111,4 +111,16 @@ SRV	Service	Wskazuje serwer obsługujący konkretną usługę
 
 Diagnostyka:
 1.Zobaczyc czy dobry domen z IP dig a
-2.
+2.!!!!!!!!!!!!!!
+
+
+Routing:
+RIP protokół - najprostszy poprosyu licze liczbe switczów do celu.Maksymalno to 15 switch ale RIP może wybrać kanały z malą prędkoścą
+
+OSPF - switczy wysylają inf o swoich prędkościach i liczbe switczów do celu dalej za pomocą algorytmu DIJSKTRA jest wyliczony najszybszą ścieżke 
+
+BGP - routing pomiedzy sieciamy (duże firmy) , BGP szuka nie zawsze najszybszą ścieżką.
+Diagnostyka : Nie znależony domen -> DNS
+	      Niema połączenia - addres , scieżka , port ,firewal
+	      TLS - certyfikat
+			
