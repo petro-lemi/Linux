@@ -78,4 +78,37 @@ Dalej i klient i serwer otrzymują wspólny klucz za pomocą którego zaczyna si
 
 
 DNS - zmienia IP na adress czytelny (domene) 
+Kiedy piszemy w przeglądarce jakiś adress najpierw sprawdza się w pliku HOSTS.txt czy czasem nie ma tam potrzebnego adressu. To jest pirwsze miejsce gdzie trzeba popatrzyć gdzy strona otwiera się nie u wszystkich.Jak tam nic niema przechodzi,y w rezolwer to mechanizm który odpowiada za odnajdywania IP na podstawie nazwy domeny.
+DNS resolver - obsługuje zapytanie o nazwy domeny i go odzyskuje
+DNS server - przechowuje lub udostępia rekordy DNS.
+Dalej idzie rekursywny resolver i sprawdza końcówke czy .pl czy com i tak dalej . To właśnie root server tak szuka on ma posczegulne domeny najwyższego poziomu .com .ua ... i szuka servera gdzie trzyma się ta inf i na każdym etapie zapamietuje scieżke
 
+TTL (Time to Live) - czas życia .W DNS określia , jak długo odpowiedz DNS może być przechowywana w pamięci (cache)
+NP. Domena : ezample.com ma adress 192.0.2.10 a jej TTL wynosi 3600s
+1.Komputer pyta resolwer TTL o adress IP domeny
+2.Resolver otrzymuje odpowiedz TTL=3600
+3.Zapisuje odpowiedz w cache
+4.Przez 30600 s można kożystać się z zapisanej odpowiedzi bez ponownego pytania serwera.
+5.Po upływie znowu pyta    
+Komenda dig <domena>
+Jeżeli zmienia się swrwer to TTL zmniejszamy
+
+NEGATIVE CACHE - to kiedy ktoś pomylił domene literówka. I tut jest już problem bo u kogoś może się włanczać a u innych nie bo TTL jeszcze nie wygasło.
+
+
+DNS rekordy - to wpisy w systemie DNS, które określają , jakie informacje są przypisane do danej domeny.
+
+Rekord	Znaczenie	Zastosowanie
+A	IPv4 Address	Przypisuje domenę do adresu IPv4
+AAAA	IPv6 Address	Przypisuje domenę do adresu IPv6
+CNAME	Canonical Name	Tworzy alias dla innej nazwy domenowej
+MX	Mail Exchange	Wskazuje serwery pocztowe
+NS	Name Server	Wskazuje serwery DNS obsługujące domenę
+TXT	Text	Przechowuje informacje tekstowe, np. SPF
+PTR	Pointer	Umożliwia odwrotne wyszukiwanie IP na nazwę
+SOA	Start of Authority	Zawiera podstawowe informacje o strefie DNS
+SRV	Service	Wskazuje serwer obsługujący konkretną usługę
+
+Diagnostyka:
+1.Zobaczyc czy dobry domen z IP dig a
+2.
