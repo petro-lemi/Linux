@@ -1,0 +1,20 @@
+1.TCP/UDP - różnica:
+
+Dwa protokoły działają w warstwie 3 Transportowej TCP IP mają jednakowy cel dotarczyć dane od procesa do procesa 
+TCP - protokół który nawjązuje połączenia które składa się z 3 etapów Handshacke SYN do serwera pytanie o nawjazanie połączenia , SYN ACK - serwer odpowiada że zgadza się i wysyła podtwierdzienia i pozniej klient wysyła ACK że połączenie zostało nawiązane. Póżniej segrekuje pakiety w odpowiednej kolejnosci i wysyła na każdy pakiet serwer wywyłą ACK że dostał jeżeli pakiet nie dotarł lub nie w tej kolejności serwer wysyłą trzy ACK. Czyli TCP gwarantuje nam dostawe , poprawną kolejność i poprawne pakiety  ale jest bardziej wolny.
+
+UDP odrazu wysyła datagramy bez nawiazywania połączenia i nawet wysyła bez podtwierdzenia pakieta . Ale jest szybkie.
+
+TCP -http , ssh ,sql
+UDP - DNS, GRY 
+
+2. TLS Handshake (Transport layer security): =ssl3.0
+
+- klient wysyła "ClientHello+SNI" -wysyła się z pakietem algorytmów za jakim bedzie szyfrowanie
+-Server wysyłą "serverHello" i wybiera algorytmy i dodaje certyfikat z kluczem pyblicznym zeby sprawdzic serwer
+-Jak one wiedzą jaki klucz bedzie jeżeli kanał jest otwarty:
+	-Tut klient generuje dowolną liczbe secret która jest szyfrowana kluczem publicznym serwera i wysyła.
+	I tut kluczem można tylko zaszyfrować a odszyfrować można tylko kluczem parnym prywatnym który ma tylko 	 serwer.Czyli bierze ten kod i odszyfrowuje i teraz i w klienta i serwera jest jednakowa liczba.I z tego oba	   szyfrują kluczem symetrycznym .
+Równiż w pierwszym kroku klient wysyła SNI (server name idecation) -nazwe serwera czyli domene i właśnie tego nie było w SSL 3.0
+
+Do ukonczenia
