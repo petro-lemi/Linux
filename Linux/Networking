@@ -29,7 +29,7 @@ Ale najczęsciej kożystamy się z NAT który zmienia IP adress komputera na IP 
 
 Pakiet trafił do serwera , ale na tym serwerze działa Nginx , sql ,ssh. Tut wykorzustujemy porty żeby zrozumieć do jakiego serwisu dany pakiet musi trafić . Port to liczba od 0 do 65645 która pomaga rozróżnić połączenia sieciowe na jednym urządzeniu. Np. HTTP - 80 , SSH - 20 , HTTPS - 443, Postgres 5432 - ale to wszystko można zmienić. Przeglądarki mają swoje porty dlatego wtedy bedzie tak najpierw port przeglądarki ---> port serwisu i odwrotnie.
 
-TCP/UDP
+TCP/UDP( w pliku Networking question bardziej opisane)
 
 TCP -protokół warstwy transportowej kiedy potrzebujemy niezawodność (dane dotarły do cełu) > TCP działa nawiązuje połączenia za pomocą trzech handshake: 
 	1. Klient wysyłą pakiet z flagą SYN (synchronization) co oznacza że chcę nawiązać połączenie z serwerem
