@@ -8,13 +8,107 @@ UDP odrazu wysyła datagramy bez nawiazywania połączenia i nawet wysyła bez p
 TCP -http , ssh ,sql
 UDP - DNS, GRY 
 
-2. TLS Handshake (Transport layer security): =ssl3.0
-
+2. TLS 1.0   Handshake (Transport layer security): =ssl3.0
+3 kroki:
 - klient wysyła "ClientHello+SNI" -wysyła się z pakietem algorytmów za jakim bedzie szyfrowanie
 -Server wysyłą "serverHello" i wybiera algorytmy i dodaje certyfikat z kluczem pyblicznym zeby sprawdzic serwer
--Jak one wiedzą jaki klucz bedzie jeżeli kanał jest otwarty:
-	-Tut klient generuje dowolną liczbe secret która jest szyfrowana kluczem publicznym serwera i wysyła.
-	I tut kluczem można tylko zaszyfrować a odszyfrować można tylko kluczem parnym prywatnym który ma tylko 	 serwer.Czyli bierze ten kod i odszyfrowuje i teraz i w klienta i serwera jest jednakowa liczba.I z tego oba	   szyfrują kluczem symetrycznym .
-Równiż w pierwszym kroku klient wysyła SNI (server name idecation) -nazwe serwera czyli domene i właśnie tego nie było w SSL 3.0
+-Jak one wiedzą jaki klucz bedzie jeżeli kanał jest otwarty i nie zaszyfrowany :
+	-Tut klient generuje dowolną liczbe secret która jest szyfrowana kluczem publicznym serwera i wysyła.(publicznym kluczem można tylko zaszyfrować) a serwer ma w sobie prywatny klucz żeby odszyfrować
+	I tut kluczem można tylko zaszyfrować a odszyfrować można tylko kluczem parnym prywatnym który ma tylko  serwer.Czyli bierze ten kod i odszyfrowuje i teraz i w klienta i serwera jest jednakowa liczba.I z tego oba szyfrują kluczem symetrycznym .
 
-Do ukonczenia
+5 kroków bareziej Teoretyczne:
+
+	- klient(przeglądarka wysyłą ClientHello że chcę nawiązać bezpieczne polączaenie i wysyłą algorytmy szyfrowania które wie i losową liczbę (Client Random) w tym również pakiecie wysyła SNY (nazwe serwera) włąśnie tut i jest główna 		różnica od poprzedniego protokołu SSL 3.0 bo pod jednym adressem moga przebywać kilka certyficatow.
+	- serwer odpowiada : wybiera z posród wysłąnych algorytmów i generuję swoją losową liczbe (Server Random) i wysyłą swój certyfikat z kluczem publicznym 
+	- Klijent sprawdza SSL certyfikat ( czy jeszcze jest gwarancja (data przydatnosci) , czy został wydany poprawnym organem) jeżeli wszystko git to klient generyje losową liczbe PRE-Master-Secret szyfruje go publicznym kluczem od
+	serwera i wysyła 
+	- Na kroku czwartym generuje się klucz sesji ponieważ już mamy 3 liczby (Klient_random) (Serwer_random) i (PRE_master-Secret) z tych trzech liczb i klient i serwer wyliczają jednakowy symetryczny klucz . Pakiety szyfrują się 		następnie jednym kluczem symetrycznym (np. AES)  jak i na serwerze tak i klient. Szyfrowanie symetrucznym kluczem jest szybsze niż asymetryczne. Asymetryczne szyfrownie w TLS jest tylko gdy klient i serwer zamieniają się 		      kluczamy i jest  wolniejsze ponieważ trzeba wyliczać szyfr po dwa razy.
+	- W tym kroku i serwer i klient wysyłąją pakiet Finished jeżeli dwie strony mogą odszyfrować to to połączenie jest zaszyfrowane i poprawnie nawjązane.
+
+Protokół mTLS jest podobny do TLS tylko tut i serwer i klient sprawdzają certyfikaty TLS  a nie tylko Klient. 
+
+3. Czym jest maska podsieci i CIDR:
+
+IP adress - 32 bity , maska podsieci sprawdza jaki adressy odnoszą się do śieci a jakie do hosta. np. 255.255.255.0 czyli pierwsze 24 bitów to sieć a ostanie 8 to hosty (np. liczba użytkowników) czyli mamy 2^8 = 256 -> 256 - -2 = 254 HostPonieważ 2 to Broadcast ostatnie IP sieci że koniec i na adress samej sieci .
+
+W tym /24 to CIDR właśnie że tak jest napisane a nie 255.255.255.0.  I tak włąsnie możemy wyliczyć liczbe hostów z pomocą maski : Wzór 2^(32-maska) - 2. Broadcast (rozgłoszeniowy) - ostatni address.
+
+
+4.Wszystkie poziomy OSI
+
+1. Fizyczny - tut wysyłamy za pomocą sygnałów swietlnych, elektrycznych , bitów,
+2. Lącza danych - tut wysyłąamy już ramki , jedna ramka to 558 oktetów 1 oktet to 8 bitów w tej ramce mamy addres odbiorcy adres nadawcy po 6 biyów typ ramki 2 bity , CRC to liczba na koncu ramki żeby sprrawdzic czy nie jest uszkodzona i dane dane to od 4 do 512 oktetóœ na jedną ramke tut już działąją Mac addressy , switczy i mamy Vlany (Virtual Network) 
+3. Sieciowa  tutaj pakiet juz jest rozpakowany na pierwszym etapie (datagramy ) tut działąją Routery , mamy IP addresy , protokoły takie jak OSPF żeby wyznaczyć trase za pomocą której będzie płynął datagram i tablice ARP
+4. Transportowa - tut mamy już porty , wysyłamy segmrnty , protokoły takie ja UDP i TCP . Głównym celem jest dostarczenie dannych konkretnemu procesu na serwwerze
+5.Sesji - tut dane już rozpakowane i odpowiada ta warstwa nad zarządzaniem sesjami RPC
+6. Prezentacji - tut już działa protokoły jak SSL , TLS , mamy tut kodowanie i szyfrowanie danych i formaty ich.
+7. Aplikacji - tut już jest zadanie pracy z aplikacjami protokoły HTTP, DNS (SSH) - chociaż ssh również jest na L5, L6,L7 - bo daje na terminał
+
+5. Jaki zdiagnozować dostępność porta i serwis:
+SERWER:
+1. Czy na serwerze serwis włączany: ss -tulpn
+Pokaże wszystkie porty który LIsten i porty które ich zajmuja . Tut można zobaczyc na którym addresie jest serwis .Jeżeli to localhost to serwis lokalny i nikt go nie słucha albo serwis jest ale nie na tym porcie.
+
+2.Czy nie przeszkadza firewall , czy nie blokuje pakiety : iptables -L -n -v albo ufw status 
+
+3.Jezeli jestesmy w chmurze trzeba sprawdzić security groups . To firewall dostawcy usług chmurowych on działa nad OS czyli tam może być port zamkniety a na serwisie otwarty 
+
+KLIENT:
+
+ping
+1. Telnet ip port - jezeli jest connected to port otwarty jezeli Trying to pakiety gubija sie na trasie . Jezeli connection refused to port zamkniety ale host dostepny czyli problem nie w sieci a w serwisie
+
+2. nc -vz ip port -netcat te dwa polecenia sprawdzają TCP/UDP
+
+3. curl -v https://ip:port - tut mozemy sprawdzic : DNS resolver , TCP connection , TLS handshake i HTTP odpowiedz
+
+Tak mozemy sprawdzic czemu serwis nie jest dostepny .
+
+Równiż jezeli nie ma polaczenia pomiedzy serwerem a klientem mozemy uzyc traceroute
+
+6. DNS rekordy
+
+DNS to system który tłumaczy domeny na IP adresy 
+Rekordy w DNS duzo:  A - domen w IPv4
+AAAA - domen ale w IPv6
+cname - alias kiedy jedena domena wskazuje na drugą
+MIX - serwer pocztowy dla domena
+NS - jakie dns serwery odpowiadają za likacje 
+TXT - dla teksta
+
+
+
+7. HTTP status koda
+
+dla 400 bad request
+401 - unauthorized
+403 - forbidden but authorized
+404 - not found 
+429 - too many request
+500 - internal server error
+502 - bad gatewey (prozy nie ma dostepu do backendu)
+503 - service Unavailable 
+504 - gitaway Timeout
+
+8. Co dzieje się kiedy wpisujemy addres do przeglądarki :
+I.
+1. Sprawdz się pamięć podręczna (cache przeglądarki) -> pamieć podręczna OS (lokalny bufor DNS) -> plik /etc/hosts(lokalny plik teskstowy na komputerze w którym ręczne można wpisać nazwy domen IP.
+2. Serwer DNS dostawcy
+
+Jeżeli nie ma na komputerze zapytanie trafia do rekurencyjnego serwera DNS 
+
+3. Wyszukiwanie rekurencyjne/iteracyjne - Serwer odpytuje kolejne serwery w hierarhii Internetu
+	- serwer główny(Root) - nie zna dokłądnego IP ale odpowiada za zarządzanie końcuwką .com
+	- Serwer strefy TDL - wskazuje adress serwera który bezpośrednio adpowiada za domene 
+II.  TCP handshake 
+Przeglądarka zna adres docelowy i teraz musimy nawiązać połączenie
+Najpierw jest trzech strone połączenie SYN -> SYN +ACK -> ACk
+
+III. Handshake TLS 
+
+IV. HTTP request w kanale komunikacyjnym już zaszyfrowanym klient wysyła GET request 
+
+V. Dalej zapytania trafia na serwer gdzie jest generowane cos i wysyłą z powrotem
+
+VI.HTTP responce  wysyła się 200OK czyli jest połączenie poprawne i wsztstko gdziałą 
+VII - rendering 
