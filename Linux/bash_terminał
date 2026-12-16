@@ -4,20 +4,20 @@ Shell(powłóka) - to powłóka która działa w środku terminala ono bierze np
 Tekst przed kursorem pokazuje nam alex@server01:/var/log$ - użytkownika , system operacyjny, obecny folder i znak  na koncu to prawo do wykonywania: $ - prosty uzytkownik, # - oznacza root mozna wszystko robic .
 
 1. Różnica basg i sh :
-	- SH  to zwykła powłoka opisana w standartach POSIX 
-	- Bash - to same umie co sh ale ma jeszcze listy, petle historje kommand i tak dalej 
+	- SH  to zwykła nazwa  powłoka opisana w standartach POSIX 
+	- Bash - to same umie co sh ale ma jeszcze listy, petle historje kommand ,tablice i tak dalej 
 
-2. Każda komenda to jest odzielny plik który znajdyje się w plikach na dysku.  Naprzykład kiedy właczamy curl - bash idzie po folderach z zmieną PATH z lewa na prawo ( PATH= /usr/local/bin:/usr/bin:/bin
+2.Komendy wbudowane w powłóke. Każda komenda to jest  plik który znajduje się w plikach na dysku.  Naprzykład kiedy właczamy curl - bash idzie po folderach z zmieną PATH z lewa na prawo ( PATH= /usr/local/bin:/usr/bin:/bin
 
 3. Komendy    
 	pwd - gdzie znajduję się 
-	ls -la pokazuje co leży w obecnym folderze , łącznie z plikami które niewidoczne ( zaczynają sie na ".") i prawa dostępu na każdy plik      
-	df -h - zobaczyc miejsca czy jest w panieci 
+	ls -la pokazuje co leży w obecnym folderze , łącznie z plikami które niewidoczne ( zaczynają sie na "."ukryte) i prawa dostępu na każdy plik      
+	df -h - Pokazuje zajętość systemów plików
 	df -sh * - ile  zajmuje pamięci kazdy plik w folderze którym znahjdujemy się
 	cat - czytac plik
-	less filr - zobaczyc po stronach duzy fike
+	less filr - zobaczyc po stronach duzy file
 	tail -f - koncowka plika
-	cp -copi
+	cp -copy
 	mv - move
 	mkdir -p - create directory
 	rm - usuwa 
@@ -25,16 +25,14 @@ Tekst przed kursorem pokazuje nam alex@server01:/var/log$ - użytkownika , syste
 	cntr +r - historuja komend
 
 4. Wątki i Pipe
-stsin ->0
-stdout ->1
-stderr ->2
+stsin ->0  wejście
+stdout ->1  wyjście
+stderr ->2 wyjście error
 
 2> - przekierowujemy tylko błedy
 2>&1 - przekierowujemy błęðy gdzie idze zwykły output
 cat > /dev/null 2>&1 - kiedy error output nie jest potrzebny
-PIPE - (|) - bierze stdout jednrj comendy i daje następnej Przykład patrzymy w access.log że coś nie tak idzie duży rych sieciowy i sprawdzamy:  aw; "{print $1}' | sort | uniq -c | sort -rn | head - czyli bierzemy pierwszą kolumne z 
-dalej sortujemy tak żeby powtarzający się adressy były pokazane razem dalej wyświetlamy tylko unikalne adresy bez powtórzeń następnie sortujemy malejąci i head to -10 pierwszych 
-KAŻDY PIPE daje nam odpowiedz 0 - wszystko git nie 0 to błąd i to na każdym pipe , także jest tak jeżeli w pipe 1 komenda daję błąd a pozostałe działają normalnie to na końcu bedzie 0 czyli komenda poprawna.
+PIPE - (|) - bierze stdout jednrj comendy i daje następnej Przykład patrzymy w access.log że coś nie tak idzie duży rych sieciowy i sprawdzamy:  awk "{print $1}' | sort | uniq -c | sort -rn | head - czyli bierzemy pierwszą kolumnei dalej sortujemy tak żeby powtarzający się adressy były pokazane razem dalej wyświetlamy tylko unikalne adresy bez powtórzeń następnie sortujemy malejąci i head to -10 pierwszych . Status całego potoku jest statusem ostatniej komendy .Zeby bash uwzgłędniał wcześnijsze błędy używamy set -o pipefail
 
 5. GREP i FIND
 
@@ -44,18 +42,18 @@ find  - dzila tak ze szuka plik po nazwie , rozmiarze i date edycji PRZYKŁAD fi
 
 
 
-6. ZMIENNE i "" 
+6. ZMIENNE i "" (cudzysłowy)
 Zmiennajest widoczna tylko w tej powłóce gdzie my to wykonaliśmy Chyba że napiszemy "export NAME=prod:
-'' - jezeli piszemy cos na stdout to wyda nam wszystkoco tam napisalismy nawet zmienną dosłownie $
+'' -Dosłowny tekst bez rozwijania zmiennych 
 "" - wyda nam stdout ale zmienną z $ wyda nam poprawną nazwe bez dolara
 
- Przykład         rm -rf "$STEAMROOT" /* - jeżeli nie będzie istniała zmienna STEAMROOT to usunie cały system ponieważ daliśmy "" i to nie daje nam błedu że nie istnieje tego a po prostu leci dalej .
+ Przykład         rm -rf "$STEAMROOT" /* - jeżeli nie będzie istniała zmienna STEAMROOT to usunie cały system ponieważ daliśmy "" i to nie daje nam błedu że nie istnieje tego a po prostu leci dalej .(bash zgłosi błąd i przerwie)
 		  rm -rf '${STEAMROOT:?}' /* tutaj już mamy zabezpieczenie bo jak nie będzie stamroot to nam wyswietli się błąd : bash : STEAMROOT :parameter null or not set .
 
 7. Skrypt - to plik z komendami które wykonywanie idzie po kolei 
-	>SHEBAN to pierwsza linia skryptu #!/bin/bash - mówi jaki system będzie wykonywał ten plik 
+	>SHEBANG to pierwsza linia skryptu #!/bin/bash - mówi jaki system będzie wykonywał ten plik 
 	Wykonywania kommend :
-	; - commendy będą wykonywały się po kolei nawet jeżeli poprzednia nie będzie dzialala  
+	; - commendy będą wykonywały się po kolei nawet jeżeli poprzednia nie będzie dzialala  (nie zależnie od statusu)
 	&& - jest wykonana wtedy kiedy dwa albo wiecej poleceń są poprawne 
  	||  - ti jest albo jedna komenda ma być poprawna z dwóch 
 
@@ -69,6 +67,10 @@ X
   	; - wtedy tylko jeżeli poprzednia skończyla się sukcessem 
 
 Pytania rekrutacyjne:
-1.Czym jest SHBANK ?
-2.Co jest awk , set, set -e 
+1.Czym jest SHBANg ? - pierwsza linia skryptu '#!/bin/bash" która wskazuje na interpreter
+2.Co jest awk , set, set -e   
+AWK - do przedtwarzania tekstu przydate przy analizowaniu logów dzielenia tekstu 
+set - wbudowane polecenie w powłóce BASH które pozwala zmieniać ustawienia powłóki 
 3.BASH /Sh różnica 
+SH - to powłóka lub interfejs zgodny z standartem POSIX
+BASH - bardziej zbudowana powłoka oferuje dodatkowe funkcje
