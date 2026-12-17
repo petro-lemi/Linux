@@ -1,0 +1,26 @@
+Nawigacja i praca z plikami:
+
+1. find [katalog] [warunki] [akcja]  - wyszukuje pliki i katalogi na podstawie różnych kriteriów
+find /home/alex -name "test.txt" ,    find /tmp -name "*.txt" -exec ls {} \; - urochamia polecenia {} - zastę[uje ścieżke , \; - koniec polecenia.
+
+2.locate - również przeszukuje pliki ale w FIND przeszukuje katalogi bezposrednio to LOCATE-korzysta z wcześcniej utworzonej bazy nazw plików.
+locate [akcja]
+
+3. tree - wizualizacja katalogów
+
+4.ln - linki
+Tutaj korzystane inodes - numer indexu plików w danemu file systemu w Linuxie
+Hard link - tworzy się za pomocą ln(make link between files ) musi istniec plik do któreko chcemy stworzyć plik , one muszą być w 1 filesystemie. komenda : ln file file(tworzony) . Linki twarde nie mogą być robione na plikach które istnieją chyba że uzyjemy -f(force)
+ls -li - pokazuje nam inode address, liczba po prawach jest liczbą dowjązań.Nie jesst możliwie tworzeniu hard linków dla folderów.
+
+Symbolik link : nie wskazują na ten sam inode . Kiedy tworzymy to ten plik nie bedzie regularnym i mówi że ten link symboliczny wskazuje na ten plik. Jeśli usuniemy oryginalny plik, symbolik link zostanie ale będzie wskazywał na nieistniającą ścieżke.On nie przechowuje 		zawartosci orginalnego pliku , a przechowuje ścieżke 
+komenda : ln -s file file/folder
+
+5.stat - szczegółowe informacje pliku
+stat file 1
+Tam mamy rozmiar pliku , uprawienia , UID - właściciel, GID -grupa , access time - ostatni dostęp , modify time - modyfikacja, change time - ostatnia zmaina metadanych inode.
+
+6. file file.txt - sprawdzić rodzaj pliku , rozszerzenie.
+
+7.du - zajentość plików i katalogów
+df - zajentosc calego systemu plików
