@@ -1,0 +1,5 @@
+1. Dlaczego df pokazuje 95%, a find nie znajduje dużych plików:
+	df - pokazuje zajetość całego systemu
+	-Dużo małych plików z których żaden nie przekracza 100Mb  du -xhd1 / - sprawdzic
+	-Usunięty plik nadal jest otwarty przez proces  sudo lsof +L1 - sprawdzic
+	
