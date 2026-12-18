@@ -1,5 +1,60 @@
 1. Dlaczego df pokazuje 95%, a find nie znajduje dużych plików:
 	df - pokazuje zajetość całego systemu
 	-Dużo małych plików z których żaden nie przekracza 100Mb  du -xhd1 / - sprawdzic
-	-Usunięty plik nadal jest otwarty przez proces  sudo lsof +L1 - sprawdzic
-	
+	-Usunięty plik nadal jest otwarty przez proces  sudo lsof +L1 - sprawdzc
+2.Strumienie dannych , potoki , przekierowaniaL
+
+stdin (0) , stdout(0), stderr(0)
+Przekierowania pozwolają zmienic miejsce do którego trafiają danne
+> - nadpisuje plik
+>> - Dopisuje do końca
+< - przekazuje plik jako stdin
+
+2> - przekierowania błędów np. find /etc/folder-który-nie-istnieje -type -f \ > result.txt \ 2>error.txt
+
+2<&1 -przekieruj stderr tam , gdzie w tej chwili kieruje stdout
+Porównanie command > ouyput.log 2>&1  - ten zapies kieruje oba strumieni do pliku
+command 2>&1 > output.txt - kieruje stderr gdzie aktualnie trafia stdout czyli do terminała . Dopiero potem stdout zamienia się na plik
+
+5. /dev/null - kosz na śmieci
+
+Wszystko co tam zapiszemy zostanie odrzucone
+
+6.PIPE | - łączenie procesów
+PIPE pozwala przekazać stdout jednego procesu do stdin drugiego procesu
+cat access.log | grep "ERROR" - czyta plik wysyła zawartość przez stdout pipe przegazuje go jako stdin i grep wyszukuje
+PIPE domyślnie przekazuje stdout a nie stderr chyba że przekierujemy osobno: command 2>&1 | command
+
+
+7.Zmienna - to nazwa , pod która przochowujemy jakąś wartość:  NAME="production" PORT=800
+
+Zwykła zmienna a zmienna śródwiskowa:
+NAME="prod" - zwykła jest tworzona w bierzącej powłóce
+Jeżli uruchomimy skrypt to on nie otrzyma automatycznie tej zmienej jako zmiennej środowiskowej
+export NAME="prod" - przekazujemy
+ZMIENNA nie jest automatycznie przekazywana do procesu rodzica ani do innych, niezależnych procesów
+
+Sprawdzenie zmiennych = printenv
+Zmienny srodowiscowe - env
+Środowisko procesu - echo "$PATH"
+
+8. PATH - określa katalogi, w których powłoka szuka programów wykonywalnych, gdzy wpisuje się polecenie bez ścieżki.
+gdzy wpisujemy komende bez ścieżki BASH szuka programu w katalogach wskazanych przez PATH (which albo type -a)
+Naprzykład jak mamy sktypt tp możemy go dodac do PATH ; export PATH="$PATH:$HOME/skript" teraz możemy wpisywć w katalogu bez pełnej ścieżki
+
+9.Pliki konfiguracyjne Bash
+Co dzieje się po urochamianiu terminała
+
+~/.bashrc - konfiguracja interaktywnych powłók Bash
+~/.bash_profile - logowania Bash
+.profile- ogólna konfiguracja sesji logowania
+ect/ptofile-globalna konf. powłók logowania
+ect/bash.bashrc - globalna konf interaktywnych powłók Bash
+
+10. Różnica source a urochomiena skryptu
+NAME = "profuction"
+export PORT=8000 - jak mamy taki plik to zmiene ustawione w nim nie zmieniają śródwiska birzącej powłóki
+
+ale jak urochomimu ten skrypt za pomocą source plik to zmienne zmienjają sie w bierzącej [pwłóce ale nie tworzą nową.
+
+
