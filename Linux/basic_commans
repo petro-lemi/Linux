@@ -24,3 +24,20 @@ Tam mamy rozmiar pliku , uprawienia , UID - właściciel, GID -grupa , access ti
 
 7.du - zajentość plików i katalogów
 df - zajentosc calego systemu plików
+
+8.grep - wyszukiwania tekstu
+Np. grep "ee" app.log 
+i- ignoruje wielkosc liter
+-n - numery linii
+-v - linii które nie pasują
+-r -wyszukuje rekurencyjne w katalogach
+-c-zlicza linii
+
+9. awk - analiza kolumn i danych
+awk '{print $1}' plik - wyswietli na pierwszą kolumne
+awk '{print $4 == 404}' - 4 kolumna z kodem http 404
+awl '{sum += $4} END {print sum}' - sumuje wartosci z czwartej kolumny
+END - wykonuje sie po przedtworzeniu danych , BEDIN - przed , NF -liczba pół w wierszu, $0 -caly wiersz
+
+10. sed - przedtwarzania i modyfikowania tekstu
+
