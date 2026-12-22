@@ -37,6 +37,7 @@ i- ignoruje wielkosc liter
 awk '{print $1}' plik - wyswietli na pierwszą kolumne
 awk '{print $4 == 404}' - 4 kolumna z kodem http 404
 awl '{sum += $4} END {print sum}' - sumuje wartosci z czwartej kolumny
+
 END - wykonuje sie po przedtworzeniu danych , BEDIN - przed , NF -liczba pół w wierszu, $0 -caly wiersz
 
 10. sed - przedtwarzania i modyfikowania tekstu
